@@ -1,0 +1,1860 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AAS PKn - SMA Negeri 29 Maluku Tengah</title>
+  <style>
+    :root {
+      --merah: #b91c1c;
+      --merah-gelap: #881337;
+      --merah-muda: #fef2f2;
+      --biru: #1e3a8a;
+      --biru-terang: #2563eb;
+      --biru-muda: #eff6ff;
+      --putih: #ffffff;
+      --abu-latar: #f1f5f9;
+      --abu-teks: #334155;
+      --abu-muda: #cbd5e1;
+      --hijau: #15803d;
+      --hijau-muda: #dcfce7;
+      --kuning: #b45309;
+      --kuning-muda: #fef3c7;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.1), 0 8px 10px -6px rgba(15, 23, 42, 0.08);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+      color: var(--abu-teks);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    /* Header Utama */
+    .topbar {
+      background: linear-gradient(90deg, var(--merah-gelap) 0%, var(--merah) 55%, var(--biru) 100%);
+      color: var(--putih);
+      padding: 16px 20px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-badge {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      background: var(--putih);
+      color: var(--merah);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      border: 3px solid #facc15;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-size: 1.1rem;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      margin-bottom: 2px;
+    }
+
+    .brand-text p {
+      font-size: 0.88rem;
+      opacity: 0.92;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .timer-pill {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 1rem;
+      letter-spacing: 1px;
+      display: none;
+    }
+
+    .timer-pill.warning {
+      background: #f59e0b;
+      color: #1e293b;
+      animation: pulse 1s infinite;
+    }
+
+    .timer-pill.danger {
+      background: #ef4444;
+      color: #ffffff;
+      animation: pulse 0.6s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    /* Container & Card */
+    .container {
+      max-width: 1180px;
+      margin: 26px auto;
+      padding: 0 16px 40px;
+    }
+
+    .card {
+      background: var(--putih);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 26px;
+      margin-bottom: 22px;
+      border-top: 5px solid var(--merah);
+    }
+
+    .card.blue-accent {
+      border-top-color: var(--biru);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Tombol */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 10px;
+      border: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--merah) 0%, var(--merah-gelap) 100%);
+      color: var(--putih);
+      box-shadow: 0 4px 12px rgba(185, 28, 28, 0.28);
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+    }
+
+    .btn-blue {
+      background: linear-gradient(135deg, var(--biru-terang) 0%, var(--biru) 100%);
+      color: var(--putih);
+      box-shadow: 0 4px 12px rgba(30, 58, 138, 0.25);
+    }
+
+    .btn-blue:hover {
+      filter: brightness(1.08);
+    }
+
+    .btn-outline {
+      background: var(--putih);
+      color: var(--abu-teks);
+      border: 1.5px solid var(--abu-muda);
+    }
+
+    .btn-outline:hover {
+      background: var(--abu-latar);
+    }
+
+    .btn-success {
+      background: var(--hijau);
+      color: var(--putih);
+    }
+
+    .btn-warning {
+      background: #d97706;
+      color: var(--putih);
+    }
+
+    .btn-sm {
+      padding: 7px 13px;
+      font-size: 0.85rem;
+      border-radius: 8px;
+    }
+
+    /* Halaman Pembuka */
+    .welcome-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.95fr;
+      gap: 24px;
+    }
+
+    @media (max-width: 880px) {
+      .welcome-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .hero-banner {
+      background: linear-gradient(135deg, var(--biru) 0%, var(--merah-gelap) 100%);
+      color: var(--putih);
+      padding: 24px;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+
+    .hero-banner h2 {
+      font-size: 1.55rem;
+      margin-bottom: 6px;
+    }
+
+    .hero-banner .subtitle {
+      font-size: 0.98rem;
+      opacity: 0.92;
+    }
+
+    .info-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 14px 0 18px;
+      font-size: 0.94rem;
+    }
+
+    .info-table td {
+      padding: 9px 10px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .info-table td:first-child {
+      font-weight: 600;
+      width: 42%;
+      color: var(--biru);
+    }
+
+    .rules-list {
+      padding-left: 20px;
+      font-size: 0.93rem;
+    }
+
+    .rules-list li {
+      margin-bottom: 7px;
+    }
+
+    .form-group {
+      margin-bottom: 15px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 6px;
+      font-size: 0.92rem;
+      color: #1e293b;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1.5px solid var(--abu-muda);
+      border-radius: 9px;
+      font-size: 0.95rem;
+      transition: border-color 0.2s;
+      background: var(--putih);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--biru-terang);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+
+    .error-inline {
+      color: var(--merah);
+      font-size: 0.85rem;
+      margin-top: 6px;
+      font-weight: 600;
+    }
+
+    /* Layout Ujian */
+    .exam-layout {
+      display: grid;
+      grid-template-columns: 1fr 310px;
+      gap: 22px;
+      align-items: start;
+    }
+
+    @media (max-width: 920px) {
+      .exam-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .question-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+      border-bottom: 2px solid #e2e8f0;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 11px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .badge-red { background: var(--merah-muda); color: var(--merah); border: 1px solid #fecaca; }
+    .badge-blue { background: var(--biru-muda); color: var(--biru); border: 1px solid #bfdbfe; }
+    .badge-green { background: var(--hijau-muda); color: var(--hijau); border: 1px solid #bbf7d0; }
+    .badge-yellow { background: var(--kuning-muda); color: var(--kuning); border: 1px solid #fde68a; }
+
+    .question-text {
+      font-size: 1.07rem;
+      color: #0f172a;
+      margin-bottom: 20px;
+      line-height: 1.7;
+      font-weight: 500;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 16px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      background: var(--putih);
+    }
+
+    .option-item:hover {
+      border-color: var(--biru-terang);
+      background: var(--biru-muda);
+    }
+
+    .option-item.selected {
+      border-color: var(--biru);
+      background: #dbeafe;
+      box-shadow: 0 2px 8px rgba(30, 58, 138, 0.12);
+    }
+
+    .option-letter {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: #e2e8f0;
+      color: #1e293b;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .option-item.selected .option-letter {
+      background: var(--biru);
+      color: var(--putih);
+    }
+
+    .essay-textarea {
+      width: 100%;
+      min-height: 190px;
+      padding: 14px;
+      border: 1.5px solid var(--abu-muda);
+      border-radius: 10px;
+      font-size: 0.98rem;
+      line-height: 1.65;
+      resize: vertical;
+    }
+
+    .essay-textarea:focus {
+      outline: none;
+      border-color: var(--biru);
+      box-shadow: 0 0 0 3px rgba(30, 58, 138, 0.12);
+    }
+
+    .exam-nav-buttons {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid #e2e8f0;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* Panel Nomor Soal */
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 8px;
+      margin: 14px 0 18px;
+    }
+
+    .num-btn {
+      aspect-ratio: 1;
+      border: 1.5px solid var(--abu-muda);
+      border-radius: 9px;
+      background: var(--putih);
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--abu-teks);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .num-btn:hover {
+      border-color: var(--biru);
+    }
+
+    .num-btn.answered {
+      background: var(--hijau);
+      color: var(--putih);
+      border-color: var(--hijau);
+    }
+
+    .num-btn.current {
+      border: 2.5px solid var(--merah);
+      box-shadow: 0 0 0 3px rgba(185, 28, 28, 0.2);
+    }
+
+    .legend {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.84rem;
+      margin-bottom: 16px;
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .legend-box {
+      width: 16px;
+      height: 16px;
+      border-radius: 4px;
+      display: inline-block;
+    }
+
+    /* Hasil & Tabel */
+    .summary-stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 14px;
+      margin: 18px 0;
+    }
+
+    .stat-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-left: 5px solid var(--biru);
+      border-radius: 10px;
+      padding: 14px 16px;
+    }
+
+    .stat-box.red { border-left-color: var(--merah); }
+    .stat-box.green { border-left-color: var(--hijau); }
+    .stat-box.yellow { border-left-color: #d97706; }
+
+    .stat-box .label {
+      font-size: 0.82rem;
+      color: #64748b;
+      font-weight: 600;
+      text-transform: uppercase;
+    }
+
+    .stat-box .value {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-top: 4px;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 14px;
+    }
+
+    table.data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    table.data-table th,
+    table.data-table td {
+      padding: 10px 12px;
+      border: 1px solid #e2e8f0;
+      text-align: left;
+    }
+
+    table.data-table th {
+      background: var(--biru);
+      color: var(--putih);
+      font-weight: 600;
+    }
+
+    table.data-table tr:nth-child(even) {
+      background: #f8fafc;
+    }
+
+    /* Alert / Toast Kustom */
+    .notice-bar {
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      font-size: 0.92rem;
+      font-weight: 500;
+    }
+
+    .notice-warning {
+      background: var(--kuning-muda);
+      color: #92400e;
+      border: 1px solid #fcd34d;
+    }
+
+    .notice-info {
+      background: var(--biru-muda);
+      color: var(--biru);
+      border: 1px solid #bfdbfe;
+    }
+
+    .notice-success {
+      background: var(--hijau-muda);
+      color: var(--hijau);
+      border: 1px solid #86efac;
+    }
+
+    /* Modal Kustom */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.58);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 16px;
+    }
+
+    .modal-box {
+      background: var(--putih);
+      border-radius: var(--radius);
+      max-width: 500px;
+      width: 100%;
+      padding: 24px;
+      box-shadow: 0 20px 35px rgba(0, 0, 0, 0.25);
+      border-top: 5px solid var(--merah);
+    }
+
+    .modal-box h3 {
+      margin-bottom: 10px;
+      color: #0f172a;
+    }
+
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 20px;
+    }
+
+    /* Penilaian Esai Guru */
+    .rubric-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 14px;
+      margin-top: 10px;
+      font-size: 0.88rem;
+    }
+
+    .essay-grade-card {
+      border: 1.5px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+      background: var(--putih);
+    }
+
+    .student-answer-box {
+      background: #eff6ff;
+      border-left: 4px solid var(--biru);
+      padding: 12px;
+      border-radius: 6px;
+      margin: 10px 0;
+      white-space: pre-wrap;
+      font-size: 0.94rem;
+    }
+
+    /* Cetak */
+    @media print {
+      .topbar-actions, .no-print, .modal-backdrop {
+        display: none !important;
+      }
+      body {
+        background: #fff !important;
+      }
+      .card {
+        box-shadow: none !important;
+        border: 1px solid #ccc;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER UTAMA -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="logo-badge">SMA 29</div>
+        <div class="brand-text">
+          <h1>SMA Negeri 29 Maluku Tengah</h1>
+          <p>Asesmen Akhir Sumatif Semester &bull; Pendidikan Pancasila dan Kewarganegaraan (PKn)</p>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <div id="timerDisplay" class="timer-pill">90:00</div>
+        <button id="btnOpenTeacher" class="btn btn-outline btn-sm no-print" type="button">Halaman Guru</button>
+        <button id="btnOpenGuide" class="btn btn-outline btn-sm no-print" type="button">Panduan</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ===================================================== -->
+    <!-- 1. HALAMAN PEMBUKA & IDENTITAS PESERTA DIDIK          -->
+    <!-- ===================================================== -->
+    <section id="viewWelcome">
+      <div class="welcome-grid">
+        <div class="card">
+          <div class="hero-banner">
+            <h2>ASESMEN AKHIR SUMATIF SEMESTER</h2>
+            <p class="subtitle">Mata Pelajaran: Pendidikan Pancasila dan Kewarganegaraan (PKn)</p>
+          </div>
+
+          <h3 style="color: var(--biru); margin-bottom: 6px;">Identitas Asesmen</h3>
+          <table class="info-table">
+            <tr><td>Nama Sekolah</td><td>SMA Negeri 29 Maluku Tengah</td></tr>
+            <tr><td>Guru Mata Pelajaran</td><td>Maanawiyah Wakano, S.Pd.</td></tr>
+            <tr><td>Jumlah Soal</td><td>20 Soal (15 Pilihan Ganda &amp; 5 Esai)</td></tr>
+            <tr><td>Alokasi Waktu</td><td>90 Menit</td></tr>
+            <tr><td>Bobot Nilai</td><td>PG: 60 poin (4 poin/soal) &bull; Esai: 40 poin (8 poin/soal)</td></tr>
+            <tr><td>Mode Aplikasi</td><td>Offline (Tanpa Koneksi Internet)</td></tr>
+          </table>
+
+          <h3 style="color: var(--merah); margin-bottom: 8px;">Petunjuk Pengerjaan</h3>
+          <ol class="rules-list">
+            <li>Isi lengkap identitas peserta didik (Nama Lengkap, Kelas, Nomor Absen, dan Nomor Peserta Ujian).</li>
+            <li>Kerjakan 15 soal pilihan ganda dengan memilih satu jawaban paling tepat (A, B, C, D, atau E).</li>
+            <li>Kerjakan 5 soal esai dengan uraian yang jelas, analitis, dan sertakan contoh konkret.</li>
+            <li>Jawaban tersimpan otomatis di perangkat Anda selama ujian berlangsung.</li>
+            <li>Periksa kembali seluruh jawaban sebelum menekan tombol <strong>Selesai &amp; Kirim Ujian</strong>.</li>
+            <li>Waktu akan berjalan mundur selama 90 menit. Jika waktu habis, ujian otomatis berakhir.</li>
+          </ol>
+        </div>
+
+        <div class="card blue-accent">
+          <h3 style="color: var(--biru); margin-bottom: 6px;">Identitas Peserta Didik</h3>
+          <p style="font-size: 0.9rem; color: #64748b; margin-bottom: 18px;">
+            Lengkapi data diri berikut untuk mengaktifkan tombol <strong>MULAI UJIAN</strong>.
+          </p>
+
+          <form id="formIdentity" novalidate>
+            <div class="form-group">
+              <label for="inputNama">Nama Lengkap</label>
+              <input id="inputNama" class="form-control" type="text" placeholder="Contoh: Ahmad Pratama" required />
+            </div>
+            <div class="form-group">
+              <label for="inputKelas">Kelas</label>
+              <input id="inputKelas" class="form-control" type="text" placeholder="Contoh: XI MIPA 1" required />
+            </div>
+            <div class="form-group">
+              <label for="inputAbsen">Nomor Absen</label>
+              <input id="inputAbsen" class="form-control" type="number" min="1" max="99" placeholder="Contoh: 12" required />
+            </div>
+            <div class="form-group">
+              <label for="inputPeserta">Nomor Peserta Ujian</label>
+              <input id="inputPeserta" class="form-control" type="text" placeholder="Contoh: AAS-2026-012" required />
+            </div>
+            <div id="identityError" class="error-inline hidden"></div>
+
+            <div style="margin-top: 20px; display: flex; flex-direction: column; gap: 10px;">
+              <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 1rem; padding: 13px;">
+                MULAI UJIAN
+              </button>
+              <button id="btnResumeExam" type="button" class="btn btn-blue hidden" style="width: 100%;">
+                LANJUTKAN UJIAN SEBELUMNYA
+              </button>
+            </div>
+          </form>
+
+          <div class="notice-bar notice-info" style="margin-top: 20px; margin-bottom: 0; font-size: 0.85rem;">
+            <strong>Catatan Tujuan Pembelajaran:</strong> Seluruh soal disusun berdasarkan 4 tujuan pembelajaran: (1) Bhinneka Tunggal Ika, (2) Harmoni sosial &amp; toleransi, (3) Gotong royong &amp; kearifan lokal Maluku Tengah (Masohi &amp; Pela Gandong), serta (4) Peduli, tanggung jawab, solidaritas, dan kerja sama.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- 2. HALAMAN PELAKSANAAN UJIAN                          -->
+    <!-- ===================================================== -->
+    <section id="viewExam" class="hidden">
+      <div id="examWarningBanner" class="notice-bar notice-warning hidden"></div>
+
+      <div class="exam-layout">
+        <!-- Area Soal -->
+        <div class="card">
+          <div class="question-header">
+            <div>
+              <span id="qNumberBadge" class="badge badge-red">Soal 1 / 20</span>
+              <span id="qTypeBadge" class="badge badge-blue">Pilihan Ganda</span>
+              <span id="qTpBadge" class="badge badge-yellow">TP 1</span>
+            </div>
+            <div id="qDiffBadge" style="font-size: 0.85rem; color: #64748b; font-weight: 600;"></div>
+          </div>
+
+          <div id="questionContainer"></div>
+
+          <div class="exam-nav-buttons">
+            <button id="btnPrev" class="btn btn-outline" type="button">&larr; Sebelumnya</button>
+            <div style="font-size: 0.88rem; color: #64748b; font-weight: 600;">
+              Tersimpan otomatis di perangkat
+            </div>
+            <button id="btnNext" class="btn btn-blue" type="button">Berikutnya &rarr;</button>
+          </div>
+        </div>
+
+        <!-- Panel Navigasi Soal -->
+        <aside class="card blue-accent">
+          <h3 style="font-size: 1rem; color: var(--biru); margin-bottom: 6px;">Navigasi Soal</h3>
+          <div id="examStudentInfo" style="font-size: 0.85rem; color: #475569; margin-bottom: 10px;"></div>
+
+          <div class="legend">
+            <div class="legend-item"><span class="legend-box" style="background: var(--hijau);"></span> Sudah dijawab</div>
+            <div class="legend-item"><span class="legend-box" style="background: #ffffff; border: 1.5px solid #cbd5e1;"></span> Belum dijawab</div>
+            <div class="legend-item"><span class="legend-box" style="background: #ffffff; border: 2.5px solid var(--merah);"></span> Sedang dibuka</div>
+          </div>
+
+          <div id="navGrid" class="nav-grid"></div>
+
+          <div style="font-size: 0.86rem; font-weight: 600; margin-bottom: 14px; color: #1e293b;">
+            Progres: <span id="progressText">0 / 20</span> terjawab
+          </div>
+
+          <button id="btnFinishExam" class="btn btn-primary" type="button" style="width: 100%;">
+            Selesai &amp; Kirim Ujian
+          </button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- 3. HALAMAN HASIL UJIAN SISWA                          -->
+    <!-- ===================================================== -->
+    <section id="viewResult" class="hidden">
+      <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 14px;">
+          <div>
+            <h2 style="color: var(--biru);">Hasil Asesmen Akhir Sumatif Semester</h2>
+            <p style="color: #64748b; font-size: 0.92rem;">SMA Negeri 29 Maluku Tengah &bull; Pendidikan Pancasila dan Kewarganegaraan (PKn)</p>
+          </div>
+          <span class="badge badge-yellow" id="resultStatusBadge">Menunggu Penilaian Esai oleh Guru</span>
+        </div>
+
+        <table class="info-table" id="resultIdentityTable"></table>
+
+        <div class="summary-stats" id="resultStats"></div>
+
+        <div class="notice-bar notice-info">
+          <strong>Catatan Penilaian:</strong> Nilai Pilihan Ganda dihitung otomatis (bobot 60 poin, 4 poin per soal). Jawaban Esai (bobot 40 poin, 8 poin per soal) <strong>tidak dinilai otomatis</strong> dan akan dinilai secara manual oleh guru berdasarkan rubrik penilaian. Nilai akhir baru dinyatakan final setelah seluruh esai dinilai oleh guru.
+        </div>
+
+        <div class="no-print" style="display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px;">
+          <button id="btnPrintResult" class="btn btn-blue" type="button">Cetak Hasil Ujian</button>
+          <button id="btnSaveResultJson" class="btn btn-success" type="button">Simpan Hasil Ujian (CSV)</button>
+          <button id="btnBackHomeFromResult" class="btn btn-outline" type="button">Kembali ke Halaman Awal</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== -->
+    <!-- 4. HALAMAN GURU (DILINDUNGI PIN)                      -->
+    <!-- ===================================================== -->
+    <section id="viewTeacher" class="hidden">
+      <div class="card blue-accent">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px;">
+          <div>
+            <h2 style="color: var(--biru);">Halaman Guru &amp; Rekap Penilaian</h2>
+            <p style="font-size: 0.9rem; color: #64748b;">Guru Mata Pelajaran: Maanawiyah Wakano, S.Pd.</p>
+          </div>
+          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <button id="btnExportAllCsv" class="btn btn-success btn-sm" type="button">Unduh Rekap Nilai (CSV)</button>
+            <button id="btnCloseTeacher" class="btn btn-outline btn-sm" type="button">Kembali ke Beranda</button>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table" id="teacherTable">
+            <thead>
+              <tr>
+                <th>No</th>
+                <th>Nama Lengkap</th>
+                <th>Kelas</th>
+                <th>No. Peserta</th>
+                <th>Benar / Salah PG</th>
+                <th>Nilai PG (60)</th>
+                <th>Nilai Esai (40)</th>
+                <th>Nilai Akhir (100)</th>
+                <th>Status</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="teacherTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Detail Penilaian Esai -->
+      <div id="teacherDetailCard" class="card hidden">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px;">
+          <h3 id="detailStudentTitle" style="color: var(--merah);">Detail Jawaban Peserta</h3>
+          <button id="btnCloseDetail" class="btn btn-outline btn-sm" type="button">Tutup Detail</button>
+        </div>
+
+        <div id="detailPgSummary" class="notice-bar notice-info"></div>
+        <h4 style="color: var(--biru); margin: 16px 0 10px;">Penilaian Jawaban Esai (Rubrik 0–8 Poin per Soal)</h4>
+        <div id="detailEssayList"></div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 18px; padding-top: 14px; border-top: 2px solid #e2e8f0;">
+          <div style="font-size: 1.05rem; font-weight: 700; color: #0f172a;">
+            Total Nilai Akhir Sementara: <span id="detailTotalScore" style="color: var(--merah);">0</span> / 100
+          </div>
+          <button id="btnSaveGrades" class="btn btn-primary" type="button">Simpan Nilai Esai &amp; Hitung Nilai Akhir</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL KONFIRMASI AKHIRI UJIAN -->
+  <div id="modalConfirmFinish" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <h3>Konfirmasi Akhiri Ujian</h3>
+      <p id="confirmFinishMessage" style="color: #475569; font-size: 0.95rem;"></p>
+      <div class="modal-actions">
+        <button id="btnCancelFinish" class="btn btn-outline" type="button">Periksa Kembali</button>
+        <button id="btnConfirmFinish" class="btn btn-primary" type="button">Ya, Akhiri Ujian</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL LOGIN PIN GURU -->
+  <div id="modalTeacherPin" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <h3>Akses Halaman Guru</h3>
+      <p style="color: #475569; font-size: 0.9rem; margin-bottom: 14px;">
+        Masukkan PIN Guru untuk membuka rekap peserta dan menilai soal esai. (PIN default: <strong>2900</strong>)
+      </p>
+      <div class="form-group" style="margin-bottom: 8px;">
+        <label for="inputPin">PIN Guru</label>
+        <input id="inputPin" class="form-control" type="password" placeholder="Masukkan PIN" />
+      </div>
+      <div id="pinError" class="error-inline hidden">PIN tidak sesuai. Silakan coba lagi.</div>
+      <div class="modal-actions">
+        <button id="btnCancelPin" class="btn btn-outline" type="button">Batal</button>
+        <button id="btnSubmitPin" class="btn btn-blue" type="button">Masuk</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL PANDUAN PENGGUNAAN -->
+  <div id="modalGuide" class="modal-backdrop hidden">
+    <div class="modal-box" style="max-width: 680px; max-height: 85vh; overflow-y: auto;">
+      <h3>Panduan Penggunaan Aplikasi (Offline)</h3>
+      <div style="font-size: 0.91rem; color: #334155;">
+        <h4 style="color: var(--biru); margin: 10px 0 6px;">A. Instruksi untuk Peserta Didik</h4>
+        <ol class="rules-list">
+          <li>Simpan file <strong>AAS_PKN_SMA29.html</strong> di komputer/laptop atau ponsel.</li>
+          <li>Klik dua kali file tersebut untuk membukanya langsung menggunakan <strong>Google Chrome, Microsoft Edge, atau Mozilla Firefox</strong> (tidak memerlukan internet).</li>
+          <li>Isi identitas lengkap, lalu klik tombol <strong>MULAI UJIAN</strong>.</li>
+          <li>Kerjakan 15 soal pilihan ganda dan 5 soal esai dalam waktu 90 menit.</li>
+          <li>Setelah selesai, klik <strong>Selesai &amp; Kirim Ujian</strong> untuk melihat ringkasan nilai pilihan ganda, lalu cetak atau simpan hasil CSV jika diminta guru.</li>
+        </ol>
+
+        <h4 style="color: var(--merah); margin: 14px 0 6px;">B. Instruksi untuk Guru</h4>
+        <ol class="rules-list">
+          <li>Klik tombol <strong>Halaman Guru</strong> pada bagian kanan atas aplikasi.</li>
+          <li>Masukkan PIN Guru default: <strong>2900</strong>.</li>
+          <li>Pilih peserta didik untuk melihat jawaban pilihan ganda serta membaca uraian jawaban esai.</li>
+          <li>Gunakan pedoman jawaban dan rubrik penilaian (skor 0–8 per soal esai) yang tersedia pada masing-masing soal.</li>
+          <li>Klik <strong>Simpan Nilai Esai &amp; Hitung Nilai Akhir</strong> untuk memfinalisasi nilai akhir peserta (PG 60 + Esai 40 = 100).</li>
+          <li>Klik <strong>Unduh Rekap Nilai (CSV)</strong> untuk membuka rekap seluruh peserta di Microsoft Excel.</li>
+        </ol>
+      </div>
+      <div class="modal-actions">
+        <button id="btnCloseGuide" class="btn btn-primary" type="button">Tutup Panduan</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================
+    // 1. DATA SOAL (20 SOAL: 15 PG + 5 ESAI) SESUAI 4 TP
+    // =========================================================
+    const QUESTIONS = [
+      // --- PILIHAN GANDA: TP 1 (Nomor 1–4) ---
+      {
+        id: 1,
+        type: "pg",
+        tp: "TP 1",
+        difficulty: "Mudah",
+        text: "Semboyan Bhinneka Tunggal Ika berasal dari kitab Sutasoma karya Mpu Tantular pada masa Kerajaan Majapahit. Makna historis utama semboyan tersebut pada awalnya digunakan untuk menggambarkan kerukunan antara umat...",
+        options: [
+          "Hindu dan Buddha",
+          "Islam dan Kristen",
+          "Hindu dan Islam",
+          "Buddha dan Konghucu",
+          "Katolik dan Protestan"
+        ],
+        answer: 0
+      },
+      {
+        id: 2,
+        type: "pg",
+        tp: "TP 1",
+        difficulty: "Sedang",
+        text: "Secara filosofis, frasa 'Tan Hana Dharma Mangrwa' dalam kitab Sutasoma yang melengkapi Bhinneka Tunggal Ika mengandung arti bahwa...",
+        options: [
+          "Perbedaan budaya harus disatukan menjadi satu bahasa tunggal",
+          "Tidak ada kebenaran yang mendua dalam tujuan pengabdian dan kebaikan bersama",
+          "Suku bangsa yang terbesar berhak memimpin suku lainnya",
+          "Setiap daerah bebas memisahkan diri apabila berbeda pendapat",
+          "Aturan adat lebih tinggi dibandingkan hukum negara"
+        ],
+        answer: 1
+      },
+      {
+        id: 3,
+        type: "pg",
+        tp: "TP 1",
+        difficulty: "Sedang",
+        text: "Di sebuah sekolah di Maluku Tengah terdapat siswa dari berbagai suku, agama, dan latar belakang budaya. Penerapan filosofi Bhinneka Tunggal Ika yang paling tepat dalam kehidupan sekolah adalah...",
+        options: [
+          "Membentuk kelompok belajar khusus berdasarkan asal suku yang sama",
+          "Menghindari diskusi yang membahas perbedaan kebiasaan daerah",
+          "Menghargai perbedaan teman dan tetap bersatu dalam tujuan belajar bersama",
+          "Memaksa teman mengikuti kebiasaan mayoritas agar tampak seragam",
+          "Mengabaikan kegiatan sekolah yang menampilkan budaya daerah lain"
+        ],
+        answer: 2
+      },
+      {
+        id: 4,
+        type: "pg",
+        tp: "TP 1",
+        difficulty: "Sulit",
+        text: "Mengapa para pendiri bangsa menetapkan Bhinneka Tunggal Ika pada lambang negara Garuda Pancasila meskipun Indonesia memiliki ratusan suku dan bahasa?",
+        options: [
+          "Untuk menghapus seluruh identitas budaya lokal menjadi satu identitas baru",
+          "Agar negara lain melihat Indonesia tidak memiliki perbedaan sama sekali",
+          "Sebagai sarana penyeragaman agama dan adat istiadat di seluruh wilayah",
+          "Karena keberagaman adalah realitas sosial yang harus dikelola sebagai kekuatan pemersatu bangsa",
+          "Untuk membatasi interaksi antardaerah agar tidak terjadi konflik"
+        ],
+        answer: 3
+      },
+
+      // --- PILIHAN GANDA: TP 2 (Nomor 5–8) ---
+      {
+        id: 5,
+        type: "pg",
+        tp: "TP 2",
+        difficulty: "Mudah",
+        text: "Sikap toleransi di lingkungan sekolah dapat diwujudkan melalui perilaku sederhana berikut ini, yaitu...",
+        options: [
+          "Mengajak teman berbicara ketika ia sedang menjalankan ibadah",
+          "Menghormati waktu dan tata cara ibadah teman yang berbeda agama",
+          "Mengejek logat bicara teman yang berasal dari daerah lain",
+          "Hanya berteman dengan siswa yang memiliki hobi dan keyakinan sama",
+          "Menolak bekerja sama dalam tugas kelompok karena berbeda pendapat"
+        ],
+        answer: 1
+      },
+      {
+        id: 6,
+        type: "pg",
+        tp: "TP 2",
+        difficulty: "Sedang",
+        text: "Ketika terjadi kesalahpahaman antaranggota OSIS mengenai konsep acara pentas seni budaya, langkah paling bijaksana untuk membangun harmoni sosial adalah...",
+        options: [
+          "Membiarkan konflik berlarut-larut hingga salah satu pihak mundur",
+          "Menyebarkan masalah tersebut di media sosial agar mendapat dukungan",
+          "Mengadakan musyawarah terbuka untuk mencari solusi yang menghargai semua pihak",
+          "Meminta ketua kelas memihak kelompok yang paling banyak pengikutnya",
+          "Membatalkan seluruh acara tanpa berdiskusi terlebih dahulu"
+        ],
+        answer: 2
+      },
+      {
+        id: 7,
+        type: "pg",
+        tp: "TP 2",
+        difficulty: "Sedang",
+        text: "Di masyarakat multikultural, sikap stereotip dan prasangka buruk terhadap kelompok tertentu dapat merusak harmoni sosial karena...",
+        options: [
+          "Mendorong warga untuk semakin mengenal budaya daerah lain",
+          "Melahirkan rasa saling percaya dan kerja sama antarwarga",
+          "Memicu sikap diskriminatif, perpecahan, dan konflik antarwarga",
+          "Meningkatkan partisipasi masyarakat dalam kegiatan desa",
+          "Mempercepat terwujudnya keadilan sosial di lingkungan setempat"
+        ],
+        answer: 2
+      },
+      {
+        id: 8,
+        type: "pg",
+        tp: "TP 2",
+        difficulty: "Sulit",
+        text: "Sebuah kampung di Maluku Tengah mengalami ketegangan akibat isu tidak benar (hoaks) bernuansa SARA di grup pesan singkat. Tindakan warga yang paling mencerminkan sikap toleran dan menjaga harmoni sosial adalah...",
+        options: [
+          "Langsung meneruskan pesan tersebut ke grup lain agar warga bersiap",
+          "Memverifikasi kebenaran informasi kepada tokoh masyarakat dan menahan diri dari provokasi",
+          "Membalas pesan dengan komentar bernada emosi untuk membela kelompok sendiri",
+          "Menutup diri dan tidak mau lagi berinteraksi dengan tetangga berbeda keyakinan",
+          "Mengajak warga berdebat secara terbuka tanpa fakta yang jelas"
+        ],
+        answer: 1
+      },
+
+      // --- PILIHAN GANDA: TP 3 (Nomor 9–12) ---
+      {
+        id: 9,
+        type: "pg",
+        tp: "TP 3",
+        difficulty: "Mudah",
+        text: "Tradisi gotong royong masyarakat Maluku Tengah yang dilakukan secara bersama-sama dengan penuh keikhlasan untuk membantu sesama tanpa mengharapkan imbalan disebut...",
+        options: [
+          "Masohi",
+          "Individualisme",
+          "Kompetisi",
+          "Monopoli",
+          "Konsumerisme"
+        ],
+        answer: 0
+      },
+      {
+        id: 10,
+        type: "pg",
+        tp: "TP 3",
+        difficulty: "Sedang",
+        text: "Nilai kearifan lokal 'Pela Gandong' di Maluku memiliki peran penting bagi kehidupan sosial dan ekonomi masyarakat karena...",
+        options: [
+          "Membatasi kegiatan perdagangan hanya untuk satu keluarga besar",
+          "Menciptakan ikatan persaudaraan lintas negeri/desa untuk saling membantu dalam suka maupun duka",
+          "Mewajibkan masyarakat meninggalkan mata pencaharian tradisional",
+          "Memisahkan masyarakat berdasarkan perbedaan agama dan adat istiadat",
+          "Mengurangi peran pemerintah dalam pembangunan daerah"
+        ],
+        answer: 1
+      },
+      {
+        id: 11,
+        type: "pg",
+        tp: "TP 3",
+        difficulty: "Sedang",
+        text: "Ekonomi Pancasila menempatkan asas kekeluargaan dan gotong royong sebagai pilar utama. Contoh kegiatan ekonomi di masyarakat yang mencerminkan nilai tersebut adalah...",
+        options: [
+          "Menimbun barang kebutuhan pokok agar harga naik saat hari raya",
+          "Koperasi sekolah atau koperasi desa yang keuntungannya dinikmati bersama anggota",
+          "Usaha perorangan yang menutup akses bagi pekerja dari warga sekitar",
+          "Persaingan tidak sehat untuk menjatuhkan pedagang kecil di pasar",
+          "Mengutamakan keuntungan pribadi tanpa memedulikan dampak lingkungan"
+        ],
+        answer: 1
+      },
+      {
+        id: 12,
+        type: "pg",
+        tp: "TP 3",
+        difficulty: "Sulit",
+        text: "Apabila tradisi Masohi dan semangat Pela Gandong diintegrasikan dalam pengembangan UMKM masyarakat Maluku Tengah, dampak positif yang paling sesuai dengan prinsip Ekonomi Pancasila adalah...",
+        options: [
+          "Keuntungan hanya dikuasai oleh pemilik modal besar di kota",
+          "Terbentuknya jaringan usaha saling menopang sehingga meningkatkan kesejahteraan bersama",
+          "Menurunnya kualitas produk karena tidak ada kerja sama antarwarga",
+          "Masyarakat menjadi bergantung penuh pada produk impor luar negeri",
+          "Menghilangnya nilai kebersamaan digantikan oleh persaingan bebas"
+        ],
+        answer: 1
+      },
+
+      // --- PILIHAN GANDA: TP 4 (Nomor 13–15) ---
+      {
+        id: 13,
+        type: "pg",
+        tp: "TP 4",
+        difficulty: "Mudah",
+        text: "Ketika salah satu teman sekelas mengalami musibah banjir di rumahnya, sikap solidaritas yang paling tepat ditunjukkan oleh warga kelas adalah...",
+        options: [
+          "Membicarakan musibah tersebut tanpa melakukan tindakan nyata",
+          "Menggalang bantuan pakaian layak pakai, alat tulis, dan memberi dukungan moral",
+          "Menunggu sekolah memberikan perintah resmi sebelum membantu",
+          "Meminta teman tersebut segera masuk sekolah agar tidak tertinggal nilai",
+          "Menganggap musibah tersebut urusan pribadi keluarga yang bersangkutan"
+        ],
+        answer: 1
+      },
+      {
+        id: 14,
+        type: "pg",
+        tp: "TP 4",
+        difficulty: "Sedang",
+        text: "Dalam tugas kelompok membuat proyek PKn, Rina membagi tugas secara adil, menyelesaikan bagiannya tepat waktu, dan membantu anggota yang mengalami kesulitan. Sikap Rina mencerminkan...",
+        options: [
+          "Tanggung jawab, peduli, dan kerja sama",
+          "Sikap acuh tak acuh terhadap hasil kelompok",
+          "Keinginan untuk mendominasi seluruh pekerjaan sendiri",
+          "Ketergantungan penuh pada anggota kelompok lain",
+          "Persaingan untuk menjatuhkan teman sekelas"
+        ],
+        answer: 0
+      },
+      {
+        id: 15,
+        type: "pg",
+        tp: "TP 4",
+        difficulty: "Sulit",
+        text: "Di lingkungan SMA Negeri 29 Maluku Tengah, program kebersihan kelas berjalan kurang maksimal karena banyak siswa saling melempar tugas piket. Solusi yang paling mencerminkan tanggung jawab dan kerja sama adalah...",
+        options: [
+          "Membiarkan kelas tetap kotor agar siswa merasa malu sendiri",
+          "Menyalahkan petugas kebersihan sekolah karena tidak menyapu kelas",
+          "Menyepakati jadwal piket bersama, saling mengingatkan dengan santun, dan melaksanakan tugas dengan disiplin",
+          "Membayar satu orang siswa saja untuk membersihkan kelas setiap hari",
+          "Menghapus jadwal piket supaya tidak menimbulkan perdebatan"
+        ],
+        answer: 2
+      },
+
+      // --- ESAI (Nomor 16–20) ---
+      {
+        id: 16,
+        type: "essay",
+        tp: "TP 1",
+        difficulty: "Sedang",
+        text: "Jelaskan makna sejarah dan filosofi semboyan Bhinneka Tunggal Ika, kemudian berikan 2 contoh nyata penerapannya dalam menjaga persatuan di lingkungan sekolah Anda!",
+        guide: "Semboyan Bhinneka Tunggal Ika berasal dari kitab Sutasoma karya Mpu Tantular pada masa Kerajaan Majapahit untuk menggambarkan kerukunan umat Hindu dan Buddha. Secara filosofis berarti berbeda-beda tetapi tetap satu jua (satu tujuan dalam kebaikan bersama). Contoh penerapan di sekolah: (1) bekerja sama dalam kelompok belajar tanpa membeda-bedakan suku/agama; (2) mengikuti upacara bendera atau kegiatan pentas budaya bersama dengan saling menghormati.",
+        rubric: "Skor 8: Menjelaskan sejarah, filosofi, dan 2 contoh konkret secara lengkap & tepat. Skor 6: Penjelasan cukup tepat dengan 1–2 contoh namun kurang mendalam. Skor 4: Hanya menjelaskan salah satu unsur (sejarah/filosofi saja) atau contoh kurang relevan. Skor 2: Jawaban sangat singkat dan kurang tepat. Skor 0: Tidak menjawab."
+      },
+      {
+        id: 17,
+        type: "essay",
+        tp: "TP 2",
+        difficulty: "Sedang",
+        text: "Bagaimana cara membangun harmoni sosial dan sikap toleransi ketika terjadi perbedaan pendapat atau kesalahpahaman di lingkungan sekolah maupun masyarakat? Berikan pendapat Anda beserta langkah konkretnya!",
+        guide: "Harmoni sosial dan toleransi dibangun melalui dialog terbuka, musyawarah untuk mufakat, saling menghargai perbedaan, tidak mudah terprovokasi berita bohong, serta melibatkan tokoh yang dituakan/guru bila perlu.",
+        rubric: "Skor 8: Menguraikan pendapat logis dan minimal 3 langkah konkret yang relevan. Skor 6: Menguraikan pendapat dengan 2 langkah konkret yang relevan. Skor 4: Pendapat umum dengan 1 contoh sederhana. Skor 2: Jawaban sangat singkat dan kurang terarah. Skor 0: Tidak menjawab."
+      },
+      {
+        id: 18,
+        type: "essay",
+        tp: "TP 3",
+        difficulty: "Sulit",
+        text: "Analisislah nilai gotong royong dalam kearifan lokal Maluku Tengah, khususnya tradisi Masohi, dan jelaskan bagaimana nilai tersebut dapat menjadi pilar penguatan Ekonomi Pancasila di masyarakat!",
+        guide: "Masohi merupakan tradisi gotong royong masyarakat Maluku Tengah untuk membantu sesama secara sukarela demi kepentingan bersama. Dalam Ekonomi Pancasila, nilai ini menjadi pilar karena mengutamakan asas kekeluargaan, kebersamaan, dan kesejahteraan kolektif (misalnya koperasi, usaha bersama warga, saling membantu modal atau tenaga).",
+        rubric: "Skor 8: Analisis mendalam mengenai Masohi, keterkaitannya dengan Ekonomi Pancasila, dan contoh nyata. Skor 6: Menjelaskan Masohi dan kaitannya dengan Ekonomi Pancasila secara cukup baik. Skor 4: Hanya menjelaskan pengertian Masohi tanpa analisis ekonomi. Skor 2: Jawaban kurang relevan. Skor 0: Tidak menjawab."
+      },
+      {
+        id: 19,
+        type: "essay",
+        tp: "TP 3",
+        difficulty: "Sulit",
+        text: "Menurut Anda, bagaimana kearifan lokal Pela Gandong dapat mendukung kerja sama sosial dan kegiatan ekonomi yang berkeadilan di Maluku Tengah pada era modern saat ini? Berikan contoh konkretnya!",
+        guide: "Pela Gandong menumbuhkan ikatan persaudaraan lintas negeri/desa tanpa memandang perbedaan agama. Di era modern, nilai ini mendukung ekonomi berkeadilan melalui kolaborasi pemasaran hasil bumi/perikanan antardesa, saling membantu saat bencana ekonomi, serta membangun rasa saling percaya dalam usaha bersama.",
+        rubric: "Skor 8: Penjelasan kritis, relevan dengan konteks modern, dan disertai contoh konkret di Maluku Tengah. Skor 6: Penjelasan cukup jelas dengan contoh umum. Skor 4: Penjelasan sangat umum dan minim contoh. Skor 2: Kurang sesuai dengan topik Pela Gandong. Skor 0: Tidak menjawab."
+      },
+      {
+        id: 20,
+        type: "essay",
+        tp: "TP 4",
+        difficulty: "Sedang",
+        text: "Berikan contoh pengalaman nyata atau rancangan tindakan Anda di lingkungan rumah atau sekolah yang menunjukkan sikap peduli, tanggung jawab, solidaritas, dan kerja sama!",
+        guide: "Jawaban siswa mencakup contoh nyata seperti kerja bakti lingkungan, membantu teman yang kesulitan belajar atau tertimpa musibah, melaksanakan tugas piket dengan tanggung jawab, dan berkolaborasi dalam kegiatan OSIS/karang taruna.",
+        rubric: "Skor 8: Memuat keempat nilai (peduli, tanggung jawab, solidaritas, kerja sama) dalam contoh konkret yang runtut. Skor 6: Memuat 3 nilai dengan contoh jelas. Skor 4: Memuat 1–2 nilai dengan contoh sederhana. Skor 2: Jawaban sangat singkat. Skor 0: Tidak menjawab."
+      }
+    ];
+
+    // =========================================================
+    // 2. KONSTANTA & STATE APLIKASI
+    // =========================================================
+    const STORAGE_SESSION = "aas_pkn_sma29_session_v1";
+    const STORAGE_RESULTS = "aas_pkn_sma29_results_v1";
+    const TEACHER_PIN = "2900";
+    const EXAM_DURATION_SEC = 90 * 60; // 90 menit
+
+    let state = {
+      active: false,
+      student: null,
+      answers: {}, // { [questionId]: number (PG) | string (Essay) }
+      currentIndex: 0,
+      remainingSec: EXAM_DURATION_SEC,
+      startedAt: null
+    };
+
+    let timerInterval = null;
+    let selectedResultId = null;
+
+    // =========================================================
+    // 3. HELPER DOM & PENYIMPANAN
+    // =========================================================
+    const $ = (id) => document.getElementById(id);
+
+    function loadSession() {
+      try {
+        const raw = localStorage.getItem(STORAGE_SESSION);
+        return raw ? JSON.parse(raw) : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function saveSession() {
+      try {
+        localStorage.setItem(STORAGE_SESSION, JSON.stringify(state));
+      } catch (e) {
+        console.error("Gagal menyimpan sesi ke localStorage", e);
+      }
+    }
+
+    function clearSession() {
+      try {
+        localStorage.removeItem(STORAGE_SESSION);
+      } catch (e) {}
+    }
+
+    function loadResults() {
+      try {
+        const raw = localStorage.getItem(STORAGE_RESULTS);
+        return raw ? JSON.parse(raw) : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveResults(list) {
+      try {
+        localStorage.setItem(STORAGE_RESULTS, JSON.stringify(list));
+      } catch (e) {
+        console.error("Gagal menyimpan rekap ke localStorage", e);
+      }
+    }
+
+    function formatTime(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return String(m).padStart(2, "0") + ":" + String(r).padStart(2, "0");
+    }
+
+    function formatDateTime(iso) {
+      if (!iso) return "-";
+      const d = new Date(iso);
+      return d.toLocaleString("id-ID", {
+        day: "2-digit", month: "short", year: "numeric",
+        hour: "2-digit", minute: "2-digit"
+      });
+    }
+
+    function showView(viewId) {
+      ["viewWelcome", "viewExam", "viewResult", "viewTeacher"].forEach((id) => {
+        $(id).classList.toggle("hidden", id !== viewId);
+      });
+      $("timerDisplay").style.display = viewId === "viewExam" ? "inline-flex" : "none";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // =========================================================
+    // 4. INISIALISASI HALAMAN AWAL
+    // =========================================================
+    function initApp() {
+      const saved = loadSession();
+      if (saved && saved.active && saved.student) {
+        $("btnResumeExam").classList.remove("hidden");
+        $("btnResumeExam").addEventListener("click", () => {
+          state = saved;
+          startExamUI();
+        });
+      }
+
+      $("formIdentity").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const nama = $("inputNama").value.trim();
+        const kelas = $("inputKelas").value.trim();
+        const absen = $("inputAbsen").value.trim();
+        const peserta = $("inputPeserta").value.trim();
+
+        if (!nama || !kelas || !absen || !peserta) {
+          $("identityError").textContent = "Semua kolom identitas peserta didik wajib diisi sebelum memulai ujian.";
+          $("identityError").classList.remove("hidden");
+          return;
+        }
+        $("identityError").classList.add("hidden");
+
+        state = {
+          active: true,
+          student: { nama, kelas, absen, peserta },
+          answers: {},
+          currentIndex: 0,
+          remainingSec: EXAM_DURATION_SEC,
+          startedAt: new Date().toISOString()
+        };
+        saveSession();
+        startExamUI();
+      });
+
+      // Navigasi soal
+      $("btnPrev").addEventListener("click", () => {
+        if (state.currentIndex > 0) {
+          state.currentIndex--;
+          saveSession();
+          renderQuestion();
+        }
+      });
+
+      $("btnNext").addEventListener("click", () => {
+        if (state.currentIndex < QUESTIONS.length - 1) {
+          state.currentIndex++;
+          saveSession();
+          renderQuestion();
+        }
+      });
+
+      // Konfirmasi selesai ujian
+      $("btnFinishExam").addEventListener("click", openConfirmFinish);
+      $("btnCancelFinish").addEventListener("click", () => $("modalConfirmFinish").classList.add("hidden"));
+      $("btnConfirmFinish").addEventListener("click", () => {
+        $("modalConfirmFinish").classList.add("hidden");
+        finishExam(false);
+      });
+
+      // Tombol hasil ujian
+      $("btnPrintResult").addEventListener("click", () => window.print());
+      $("btnSaveResultJson").addEventListener("click", () => {
+        const results = loadResults();
+        if (results.length > 0) {
+          exportResultsToCsv([results[results.length - 1]], "Hasil_AAS_PKn_" + results[results.length - 1].student.peserta + ".csv");
+        }
+      });
+      $("btnBackHomeFromResult").addEventListener("click", () => {
+        $("btnResumeExam").classList.add("hidden");
+        showView("viewWelcome");
+      });
+
+      // Panduan
+      $("btnOpenGuide").addEventListener("click", () => $("modalGuide").classList.remove("hidden"));
+      $("btnCloseGuide").addEventListener("click", () => $("modalGuide").classList.add("hidden"));
+
+      // Halaman Guru
+      $("btnOpenTeacher").addEventListener("click", () => {
+        $("inputPin").value = "";
+        $("pinError").classList.add("hidden");
+        $("modalTeacherPin").classList.remove("hidden");
+        setTimeout(() => $("inputPin").focus(), 100);
+      });
+      $("btnCancelPin").addEventListener("click", () => $("modalTeacherPin").classList.add("hidden"));
+      $("btnSubmitPin").addEventListener("click", verifyTeacherPin);
+      $("inputPin").addEventListener("keydown", (e) => {
+        if (e.key === "Enter") verifyTeacherPin();
+      });
+      $("btnCloseTeacher").addEventListener("click", () => {
+        if (state.active) {
+          showView("viewExam");
+        } else {
+          showView("viewWelcome");
+        }
+      });
+      $("btnCloseDetail").addEventListener("click", () => $("teacherDetailCard").classList.add("hidden"));
+      $("btnSaveGrades").addEventListener("click", saveEssayGrades);
+      $("btnExportAllCsv").addEventListener("click", () => {
+        const results = loadResults();
+        if (results.length === 0) {
+          showTempNotice("Belum ada data peserta ujian untuk diekspor.");
+          return;
+        }
+        exportResultsToCsv(results, "Rekap_Nilai_AAS_PKN_SMA29.csv");
+      });
+    }
+
+    function showTempNotice(msg) {
+      const box = document.createElement("div");
+      box.className = "modal-backdrop";
+      box.innerHTML = `
+        <div class="modal-box" style="max-width:400px;">
+          <h3>Informasi</h3>
+          <p style="font-size:0.95rem;color:#334155;">${msg}</p>
+          <div class="modal-actions">
+            <button class="btn btn-blue" type="button">OK</button>
+          </div>
+        </div>
+      `;
+      box.querySelector("button").addEventListener("click", () => box.remove());
+      document.body.appendChild(box);
+    }
+
+    // =========================================================
+    // 5. PELAKSANAAN UJIAN & TIMER
+    // =========================================================
+    function startExamUI() {
+      $("examStudentInfo").innerHTML =
+        `<strong>${escapeHtml(state.student.nama)}</strong> &bull; ${escapeHtml(state.student.kelas)}<br>No. Peserta: ${escapeHtml(state.student.peserta)}`;
+      showView("viewExam");
+      renderQuestion();
+      startTimer();
+    }
+
+    function startTimer() {
+      if (timerInterval) clearInterval(timerInterval);
+      updateTimerDisplay();
+      timerInterval = setInterval(() => {
+        if (!state.active) {
+          clearInterval(timerInterval);
+          return;
+        }
+        state.remainingSec -= 1;
+        if (state.remainingSec <= 0) {
+          state.remainingSec = 0;
+          updateTimerDisplay();
+          clearInterval(timerInterval);
+          finishExam(true);
+          return;
+        }
+        updateTimerDisplay();
+        if (state.remainingSec % 5 === 0) saveSession();
+      }, 1000);
+    }
+
+    function updateTimerDisplay() {
+      const el = $("timerDisplay");
+      el.textContent = formatTime(state.remainingSec);
+      el.classList.remove("warning", "danger");
+
+      const banner = $("examWarningBanner");
+      if (state.remainingSec <= 300) { // <= 5 menit
+        el.classList.add("danger");
+        banner.textContent = "PERINGATAN: Waktu ujian kurang dari 5 menit! Segera periksa dan kirim jawaban Anda.";
+        banner.classList.remove("hidden");
+      } else if (state.remainingSec <= 900) { // <= 15 menit
+        el.classList.add("warning");
+        banner.textContent = "Perhatian: Waktu ujian tersisa kurang dari 15 menit.";
+        banner.classList.remove("hidden");
+      } else {
+        banner.classList.add("hidden");
+      }
+    }
+
+    function isAnswered(q) {
+      const val = state.answers[q.id];
+      if (q.type === "pg") return typeof val === "number";
+      return typeof val === "string" && val.trim().length > 0;
+    }
+
+    function renderNavGrid() {
+      const grid = $("navGrid");
+      grid.innerHTML = "";
+      let answeredCount = 0;
+
+      QUESTIONS.forEach((q, idx) => {
+        const done = isAnswered(q);
+        if (done) answeredCount++;
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "num-btn";
+        if (done) btn.classList.add("answered");
+        if (idx === state.currentIndex) btn.classList.add("current");
+        btn.textContent = q.id;
+        btn.title = q.type === "pg" ? "Pilihan Ganda" : "Esai";
+        btn.addEventListener("click", () => {
+          state.currentIndex = idx;
+          saveSession();
+          renderQuestion();
+        });
+        grid.appendChild(btn);
+      });
+
+      $("progressText").textContent = `${answeredCount} / ${QUESTIONS.length}`;
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[state.currentIndex];
+      $("qNumberBadge").textContent = `Soal ${q.id} / ${QUESTIONS.length}`;
+      $("qTypeBadge").textContent = q.type === "pg" ? "Pilihan Ganda (4 Poin)" : "Esai (8 Poin)";
+      $("qTpBadge").textContent = q.tp;
+      $("qDiffBadge").textContent = `Tingkat: ${q.difficulty}`;
+
+      const container = $("questionContainer");
+      const letters = ["A", "B", "C", "D", "E"];
+
+      if (q.type === "pg") {
+        const currentVal = state.answers[q.id];
+        container.innerHTML = `
+          <div class="question-text">${escapeHtml(q.text)}</div>
+          <div class="options-list">
+            ${q.options.map((opt, idx) => `
+              <div class="option-item ${currentVal === idx ? "selected" : ""}" data-opt="${idx}">
+                <div class="option-letter">${letters[idx]}</div>
+                <div style="padding-top:3px;">${escapeHtml(opt)}</div>
+              </div>
+            `).join("")}
+          </div>
+        `;
+        container.querySelectorAll(".option-item").forEach((el) => {
+          el.addEventListener("click", () => {
+            const idx = Number(el.getAttribute("data-opt"));
+            state.answers[q.id] = idx;
+            saveSession();
+            renderQuestion();
+          });
+        });
+      } else {
+        const currentText = typeof state.answers[q.id] === "string" ? state.answers[q.id] : "";
+        container.innerHTML = `
+          <div class="question-text">${escapeHtml(q.text)}</div>
+          <label for="essayInput" style="display:block;font-weight:600;margin-bottom:8px;font-size:0.9rem;color:#1e3a8a;">
+            Tuliskan jawaban esai Anda di bawah ini:
+          </label>
+          <textarea id="essayInput" class="essay-textarea" placeholder="Ketik jawaban uraian Anda secara jelas, analitis, dan sertakan contoh konkret...">${escapeHtml(currentText)}</textarea>
+          <div style="font-size:0.82rem;color:#64748b;margin-top:6px;">
+            Catatan: Jawaban esai akan dinilai secara manual oleh guru berdasarkan rubrik penilaian.
+          </div>
+        `;
+        $("essayInput").addEventListener("input", (e) => {
+          state.answers[q.id] = e.target.value;
+          saveSession();
+          renderNavGrid();
+        });
+      }
+
+      $("btnPrev").disabled = state.currentIndex === 0;
+      $("btnNext").disabled = state.currentIndex === QUESTIONS.length - 1;
+      renderNavGrid();
+    }
+
+    function openConfirmFinish() {
+      const answeredCount = QUESTIONS.filter((q) => isAnswered(q)).length;
+      const unanswered = QUESTIONS.length - answeredCount;
+      $("confirmFinishMessage").innerHTML = unanswered > 0
+        ? `Anda baru menjawab <strong>${answeredCount} dari ${QUESTIONS.length} soal</strong>. Masih ada <strong>${unanswered} soal belum dijawab</strong>. Apakah Anda yakin ingin mengakhiri ujian sekarang?`
+        : `Seluruh <strong>20 soal</strong> telah Anda jawab. Apakah Anda yakin ingin mengakhiri dan mengirim ujian sekarang?`;
+      $("modalConfirmFinish").classList.remove("hidden");
+    }
+
+    function finishExam(autoByTime) {
+      if (timerInterval) clearInterval(timerInterval);
+
+      let pgCorrect = 0;
+      let pgWrong = 0;
+      let answeredTotal = 0;
+
+      QUESTIONS.forEach((q) => {
+        if (isAnswered(q)) answeredTotal++;
+        if (q.type === "pg") {
+          const val = state.answers[q.id];
+          if (val === q.answer) pgCorrect++;
+          else pgWrong++;
+        }
+      });
+
+      const pgScore = pgCorrect * 4; // 15 x 4 = 60
+      const finishedAt = new Date().toISOString();
+
+      const record = {
+        id: "RES-" + Date.now(),
+        student: { ...state.student },
+        answers: { ...state.answers },
+        answeredTotal,
+        pgCorrect,
+        pgWrong,
+        pgScore,
+        essayScores: { 16: null, 17: null, 18: null, 19: null, 20: null },
+        essayTotal: null,
+        finalScore: null,
+        graded: false,
+        startedAt: state.startedAt,
+        finishedAt,
+        autoEnded: Boolean(autoByTime)
+      };
+
+      const results = loadResults();
+      results.push(record);
+      saveResults(results);
+
+      state.active = false;
+      clearSession();
+
+      renderResultView(record);
+      showView("viewResult");
+    }
+
+    function renderResultView(rec) {
+      $("resultStatusBadge").textContent = rec.graded
+        ? "Nilai Akhir Final (Sudah Dinilai Guru)"
+        : "Menunggu Penilaian Esai oleh Guru";
+      $("resultStatusBadge").className = rec.graded ? "badge badge-green" : "badge badge-yellow";
+
+      $("resultIdentityTable").innerHTML = `
+        <tr><td>Nama Lengkap</td><td><strong>${escapeHtml(rec.student.nama)}</strong></td></tr>
+        <tr><td>Kelas / No. Absen</td><td>${escapeHtml(rec.student.kelas)} / Absen ${escapeHtml(rec.student.absen)}</td></tr>
+        <tr><td>Nomor Peserta Ujian</td><td>${escapeHtml(rec.student.peserta)}</td></tr>
+        <tr><td>Waktu Penyelesaian</td><td>${formatDateTime(rec.finishedAt)} ${rec.autoEnded ? "(Otomatis karena waktu habis)" : ""}</td></tr>
+      `;
+
+      $("resultStats").innerHTML = `
+        <div class="stat-box">
+          <div class="label">Soal Dijawab</div>
+          <div class="value">${rec.answeredTotal} / 20</div>
+        </div>
+        <div class="stat-box green">
+          <div class="label">PG Benar / Salah</div>
+          <div class="value">${rec.pgCorrect} / ${rec.pgWrong}</div>
+        </div>
+        <div class="stat-box red">
+          <div class="label">Nilai Pilihan Ganda</div>
+          <div class="value">${rec.pgScore} / 60</div>
+        </div>
+        <div class="stat-box yellow">
+          <div class="label">Status Penilaian Esai</div>
+          <div class="value" style="font-size:1.1rem;padding-top:6px;">
+            ${rec.graded ? `${rec.essayTotal} / 40 (Selesai)` : "Menunggu Guru"}
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================
+    // 6. HALAMAN GURU & PENILAIAN ESAI
+    // =========================================================
+    function verifyTeacherPin() {
+      const pin = $("inputPin").value.trim();
+      if (pin !== TEACHER_PIN) {
+        $("pinError").classList.remove("hidden");
+        return;
+      }
+      $("modalTeacherPin").classList.add("hidden");
+      renderTeacherTable();
+      $("teacherDetailCard").classList.add("hidden");
+      showView("viewTeacher");
+    }
+
+    function renderTeacherTable() {
+      const results = loadResults();
+      const tbody = $("teacherTableBody");
+
+      if (results.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="10" style="text-align:center;color:#64748b;padding:24px;">Belum ada data peserta ujian yang tersimpan di perangkat ini.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = results.map((r, i) => `
+        <tr>
+          <td>${i + 1}</td>
+          <td><strong>${escapeHtml(r.student.nama)}</strong></td>
+          <td>${escapeHtml(r.student.kelas)}</td>
+          <td>${escapeHtml(r.student.peserta)}</td>
+          <td>${r.pgCorrect} / ${r.pgWrong}</td>
+          <td><strong>${r.pgScore}</strong></td>
+          <td>${r.graded ? `<strong>${r.essayTotal}</strong>` : "-"}</td>
+          <td>${r.graded ? `<strong style="color:var(--merah);">${r.finalScore}</strong>` : "-"}</td>
+          <td><span class="badge ${r.graded ? "badge-green" : "badge-yellow"}">${r.graded ? "Final" : "Perlu Dinilai"}</span></td>
+          <td><button class="btn btn-blue btn-sm" type="button" data-id="${r.id}">Periksa / Nilai</button></td>
+        </tr>
+      `).join("");
+
+      tbody.querySelectorAll("button[data-id]").forEach((btn) => {
+        btn.addEventListener("click", () => openTeacherDetail(btn.getAttribute("data-id")));
+      });
+    }
+
+    function openTeacherDetail(resId) {
+      const results = loadResults();
+      const rec = results.find((r) => r.id === resId);
+      if (!rec) return;
+      selectedResultId = resId;
+
+      $("detailStudentTitle").textContent = `Penilaian: ${rec.student.nama} (${rec.student.kelas} - ${rec.student.peserta})`;
+      $("detailPgSummary").innerHTML =
+        `<strong>Hasil Pilihan Ganda:</strong> Benar ${rec.pgCorrect} soal, Salah ${rec.pgWrong} soal &bull; <strong>Nilai PG: ${rec.pgScore} / 60</strong>`;
+
+      const essays = QUESTIONS.filter((q) => q.type === "essay");
+      $("detailEssayList").innerHTML = essays.map((q) => {
+        const studentAns = rec.answers[q.id] || "(Tidak dijawab)";
+        const savedScore = rec.essayScores && rec.essayScores[q.id] !== null && rec.essayScores[q.id] !== undefined
+          ? rec.essayScores[q.id] : 0;
+        return `
+          <div class="essay-grade-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+              <strong>Soal ${q.id} (${q.tp})</strong>
+              <div style="display:flex;align-items:center;gap:8px;">
+                <label for="score-${q.id}" style="font-weight:600;font-size:0.88rem;">Nilai (0–8):</label>
+                <input id="score-${q.id}" class="form-control essay-score-input" type="number" min="0" max="8" step="0.5" value="${savedScore}" style="width:90px;padding:6px 10px;" />
+              </div>
+            </div>
+            <div style="font-size:0.93rem;color:#1e293b;margin-bottom:8px;">${escapeHtml(q.text)}</div>
+            <div class="student-answer-box"><strong>Jawaban Siswa:</strong>\n${escapeHtml(studentAns)}</div>
+            <div class="rubric-box">
+              <div><strong>Pedoman Jawaban:</strong> ${escapeHtml(q.guide)}</div>
+              <div style="margin-top:6px;"><strong>Rubrik Penilaian:</strong> ${escapeHtml(q.rubric)}</div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const recalc = () => {
+        let esSum = 0;
+        essays.forEach((q) => {
+          const val = parseFloat($("score-" + q.id).value);
+          esSum += isNaN(val) ? 0 : Math.max(0, Math.min(8, val));
+        });
+        $("detailTotalScore").textContent = (rec.pgScore + esSum).toFixed(1).replace(/\.0$/, "");
+      };
+
+      document.querySelectorAll(".essay-score-input").forEach((inp) => inp.addEventListener("input", recalc));
+      recalc();
+
+      $("teacherDetailCard").classList.remove("hidden");
+      $("teacherDetailCard").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function saveEssayGrades() {
+      if (!selectedResultId) return;
+      const results = loadResults();
+      const idx = results.findIndex((r) => r.id === selectedResultId);
+      if (idx === -1) return;
+
+      const essays = QUESTIONS.filter((q) => q.type === "essay");
+      let essayTotal = 0;
+      const scoresMap = {};
+
+      essays.forEach((q) => {
+        const val = parseFloat($("score-" + q.id).value);
+        const clamped = isNaN(val) ? 0 : Math.max(0, Math.min(8, val));
+        scoresMap[q.id] = clamped;
+        essayTotal += clamped;
+      });
+
+      results[idx].essayScores = scoresMap;
+      results[idx].essayTotal = Math.round(essayTotal * 10) / 10;
+      results[idx].finalScore = Math.round((results[idx].pgScore + essayTotal) * 10) / 10;
+      results[idx].graded = true;
+
+      saveResults(results);
+      renderTeacherTable();
+      showTempNotice("Nilai esai berhasil disimpan. Nilai akhir telah dihitung otomatis.");
+    }
+
+    // =========================================================
+    // 7. EKSPOR CSV & KEAMANAN STRING
+    // =========================================================
+    function exportResultsToCsv(list, filename) {
+      const headers = [
+        "No", "Nama Lengkap", "Kelas", "Nomor Absen", "Nomor Peserta",
+        "Jumlah Terjawab", "PG Benar", "PG Salah", "Nilai PG (60)",
+        "Nilai Esai (40)", "Nilai Akhir (100)", "Status", "Waktu Selesai"
+      ];
+
+      const escapeCsv = (val) => `"${String(val ?? "").replace(/"/g, '""')}"`;
+
+      const rows = list.map((r, i) => [
+        i + 1,
+        r.student.nama,
+        r.student.kelas,
+        r.student.absen,
+        r.student.peserta,
+        r.answeredTotal,
+        r.pgCorrect,
+        r.pgWrong,
+        r.pgScore,
+        r.graded ? r.essayTotal : "Belum Dinilai",
+        r.graded ? r.finalScore : "Menunggu Esai",
+        r.graded ? "Final" : "Menunggu Penilaian Guru",
+        formatDateTime(r.finishedAt)
+      ].map(escapeCsv).join(";"));
+
+      const csvContent = "\uFEFF" + headers.map(escapeCsv).join(";") + "\n" + rows.join("\n");
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    // Jalankan aplikasi
+    window.addEventListener("DOMContentLoaded", initApp);
+  </script>
+</body>
+</html>
